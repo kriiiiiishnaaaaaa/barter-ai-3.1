@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barter - Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #19171A;
+            color: white;
+            padding: 20px;
+        }
+        .product {
+            background: #45433E;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+        .error {
+            background: #E9322E;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .success {
+            background: #4CAF50;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Barter - Products Test</h1>
+    <div id="status">Loading...</div>
+    <div id="products"></div>
+
+    <script src="products.js"></script>
+    <script>
+        try {
+            const statusDiv = document.getElementById('status');
+            const productsDiv = document.getElementById('products');
+            
+            if (typeof products === 'undefined') {
+                statusDiv.className = 'error';
+                statusDiv.innerHTML = '<h2>❌ ERROR</h2><p>Products variable not loaded!</p>';
+            } else {
+                statusDiv.className = 'success';
+                statusDiv.innerHTML = `<h2>✅ SUCCESS</h2><p>Loaded ${products.length} products successfully!</p>`;
+                
+                // Display all products
+                products.forEach(product => {
+                    const div = document.createElement('div');
+                    div.className = 'product';
+                    div.innerHTML = `
+                        <strong>${product.id}. ${product.name}</strong><br>
+                        Price: ₹${product.price}<br>
+                        Category: ${product.category}<br>
+                        Brand: ${product.details?.brand || 'N/A'}<br>
+                        Features: ${product.details?.features?.length || 0}
+                    `;
+                    productsDiv.appendChild(div);
+                });
+            }
+        } catch (error) {
+            document.getElementById('status').className = 'error';
+            document.getElementById('status').innerHTML = `<h2>❌ ERROR</h2><p>${error.message}</p>`;
+            console.error('Error:', error);
+        }
+    </script>
+</body>
+</html>
